@@ -1,12 +1,13 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Michroma, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import { Toaster } from "@/components/ui/toaster"
 
-const michroma = Michroma({ subsets: ["latin"], weight: "400", variable: "--font-michroma" })
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex" })
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains" })
+// self-hosted latin subsets so builds never fetch from Google Fonts
+const michroma = localFont({ src: "./fonts/michroma-400.woff2", weight: "400", variable: "--font-michroma", display: "swap" })
+const plex = localFont({ src: "./fonts/ibm-plex-sans-var.woff2", weight: "400 600", variable: "--font-plex", display: "swap" })
+const jetbrains = localFont({ src: "./fonts/jetbrains-mono-var.woff2", weight: "400 500", variable: "--font-jetbrains", display: "swap" })
 
 export const metadata: Metadata = {
   title: "Md Muzzammil Rashid - Software Developer Engineer",
