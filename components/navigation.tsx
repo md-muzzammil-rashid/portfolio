@@ -1,8 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Menu, X, Sparkles } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Menu, X } from "lucide-react"
 import Image from "next/image"
 
 export function Navigation() {
@@ -14,9 +13,10 @@ export function Navigation() {
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
+    { id: "systems", label: "Systems" },
+    { id: "skills", label: "Skills" },
     { id: "freelancing", label: "Freelancing" },
     { id: "projects", label: "Projects" },
-    { id: "skills", label: "Skills" },
     { id: "education", label: "Education" },
     // { id: "blog", label: "Blog" },
     { id: "contact", label: "Contact" },
@@ -37,8 +37,15 @@ export function Navigation() {
       }
     }
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    // layout shifts (lazy images, restored scroll) move sections without a scroll event
+    const ro = new ResizeObserver(handleScroll)
+    ro.observe(document.body)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => {
+      ro.disconnect()
+      window.removeEventListener("scroll", handleScroll)
+    }
   }, [])
 
   const scrollToSection = (sectionId: string) => {
@@ -50,74 +57,53 @@ export function Navigation() {
   }
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass shadow-lg" : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <div className="flex items-center space-x-3">
-            <div className="w-20 h-20 rounded-xl bg-gradient-to-r from-purple-5-00 to-blue-5-00 flex items-center justify-center">
-              {/* <Sparkles className="h-6 w-6 text-white" />
-               */}
-               <Image src='/logo.png' width={80} height={80} className="" alt="MR" />
-            </div>
-            {/* <span className="font-bold text-2xl gradient-text">MR</span> */}
-          </div>
+    <nav className={scrolled ? "nav nav-scrolled" : "nav"}>
+      <div className="container nav-inner">
+        <button type="button" className="nav-brand" onClick={() => scrollToSection("hero")} aria-label="Back to top">
+          <Image src="/logo.png" width={44} height={44} alt="MR" />
+        </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="flex items-center space-x-1 bg-white/80 backdrop-blur-md rounded-full px-2 py-2 shadow-lg border border-gray-200/50">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
-                    activeSection === item.id
-                      ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg"
-                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-xl"
-            >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="md:hidden glass border-t border-gray-200/50">
-          <div className="px-4 pt-4 pb-6 space-y-2">
-            {navItems.map((item) => (
+        <ul className="nav-links">
+          {navItems.map((item) => (
+            <li key={item.id}>
               <button
-                key={item.id}
+                type="button"
                 onClick={() => scrollToSection(item.id)}
-                className={`block w-full px-4 py-3 rounded-xl text-left font-medium transition-all duration-300 ${
-                  activeSection === item.id
-                    ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
-                }`}
+                className="nav-link"
+                aria-current={activeSection === item.id ? "true" : undefined}
               >
                 {item.label}
               </button>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          type="button"
+          className="icon-btn nav-toggle"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+        >
+          {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+      </div>
+
+      {isOpen && (
+        <ul className="nav-mobile container">
+          {navItems.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="nav-link"
+                aria-current={activeSection === item.id ? "true" : undefined}
+              >
+                {item.label}
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </nav>
   )

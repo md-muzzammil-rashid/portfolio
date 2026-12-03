@@ -1,8 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
+import { SystemGraph } from "@/components/system-graph"
 
 export function TechStack() {
   const [selectedCategory, setSelectedCategory] = useState("all")
@@ -10,195 +9,208 @@ export function TechStack() {
 
   const technologies = [
     {
-      name: "React",
-      category: "frontend",
-      level: 95,
-      color: "from-blue-400 to-blue-600",
-      description: "Building dynamic UIs",
-    },
-    {
-      name: "Next.js",
-      category: "frontend",
-      level: 90,
-      color: "from-gray-700 to-black",
-      description: "Full-stack React framework",
-    },
-    {
-      name: "TypeScript",
-      category: "language",
-      level: 88,
-      color: "from-blue-600 to-blue-800",
-      description: "Type-safe JavaScript",
-    },
-    {
       name: "Node.js",
       category: "backend",
       level: 92,
-      color: "from-green-500 to-green-700",
       description: "Server-side JavaScript",
-    },
-    {
-      name: "MongoDB",
-      category: "database",
-      level: 85,
-      color: "from-green-400 to-green-600",
-      description: "NoSQL database",
-    },
-    {
-      name: "Python",
-      category: "language",
-      level: 93,
-      color: "from-yellow-400 to-blue-500",
-      description: "Advanced automation, scripting & backend development",
     },
     {
       name: "Django",
       category: "backend",
       level: 91,
-      color: "from-green-600 to-emerald-800",
       description: "Secure and scalable Python web framework",
     },
     {
       name: "Celery",
       category: "backend",
       level: 88,
-      color: "from-green-500 to-teal-600",
       description: "Distributed asynchronous task queue",
     },
     {
-      name: "MySQL",
-      category: "database",
-      level: 86,
-      color: "from-blue-500 to-orange-500",
-      description: "Relational database management system",
+      name: "Go",
+      category: "backend",
+      level: 85,
+      description: "Concurrent services and APIs",
     },
     {
-      name: "React Native",
-      category: "mobile",
-      level: 87,
-      color: "from-purple-500 to-pink-500",
-      description: "Cross-platform mobile",
+      name: "Spring Boot",
+      category: "backend",
+      level: 82,
+      description: "Java microservices and REST APIs",
     },
     {
-      name: "Tailwind CSS",
-      category: "frontend",
-      level: 93,
-      color: "from-cyan-400 to-blue-500",
-      description: "Utility-first CSS",
+      name: "RabbitMQ",
+      category: "messaging",
+      level: 80,
+      description: "Message broker for async work",
+    },
+    {
+      name: "Kafka",
+      category: "messaging",
+      level: 72,
+      description: "Event streaming between services",
     },
     {
       name: "Express.js",
       category: "backend",
       level: 89,
-      color: "from-gray-600 to-gray-800",
       description: "Web application framework",
+    },
+    {
+      name: "MongoDB",
+      category: "database",
+      level: 85,
+      description: "NoSQL database",
+    },
+    {
+      name: "MySQL",
+      category: "database",
+      level: 86,
+      description: "Relational database management system",
     },
     {
       name: "Redis",
       category: "database",
       level: 78,
-      color: "from-red-500 to-red-700",
       description: "In-memory data structure store & cache",
     },
     {
       name: "Docker",
       category: "devops",
       level: 70,
-      color: "from-blue-500 to-cyan-500",
       description: "Containerization platform",
     },
     {
       name: "AWS",
       category: "cloud",
       level: 78,
-      color: "from-orange-400 to-orange-600",
       description: "Cloud computing services",
+    },
+    {
+      name: "Java",
+      category: "language",
+      level: 85,
+      description: "Typed backend services",
+    },
+    {
+      name: "TypeScript",
+      category: "language",
+      level: 88,
+      description: "Type-safe JavaScript",
+    },
+    {
+      name: "Python",
+      category: "language",
+      level: 93,
+      description: "Advanced automation, scripting & backend development",
+    },
+    {
+      name: "React",
+      category: "frontend",
+      level: 95,
+      description: "Building dynamic UIs",
+    },
+    {
+      name: "Next.js",
+      category: "frontend",
+      level: 90,
+      description: "Full-stack React framework",
+    },
+    {
+      name: "Tailwind CSS",
+      category: "frontend",
+      level: 93,
+      description: "Utility-first CSS",
+    },
+    {
+      name: "React Native",
+      category: "mobile",
+      level: 87,
+      description: "Cross-platform mobile",
     },
   ]
 
   const categories = [
     { id: "all", label: "All Technologies", count: technologies.length },
-    { id: "frontend", label: "Frontend", count: technologies.filter((t) => t.category === "frontend").length },
     { id: "backend", label: "Backend", count: technologies.filter((t) => t.category === "backend").length },
-    { id: "language", label: "Languages", count: technologies.filter((t) => t.category === "language").length },
+    { id: "messaging", label: "Messaging", count: technologies.filter((t) => t.category === "messaging").length },
     { id: "database", label: "Database", count: technologies.filter((t) => t.category === "database").length },
-    { id: "mobile", label: "Mobile", count: technologies.filter((t) => t.category === "mobile").length },
     { id: "devops", label: "DevOps", count: technologies.filter((t) => t.category === "devops").length },
     { id: "cloud", label: "Cloud", count: technologies.filter((t) => t.category === "cloud").length },
+    { id: "language", label: "Languages", count: technologies.filter((t) => t.category === "language").length },
+    { id: "frontend", label: "Frontend", count: technologies.filter((t) => t.category === "frontend").length },
+    { id: "mobile", label: "Mobile", count: technologies.filter((t) => t.category === "mobile").length },
   ]
 
   const filteredTechnologies =
     selectedCategory === "all" ? technologies : technologies.filter((tech) => tech.category === selectedCategory)
 
+  const activeName = hoveredTech ?? filteredTechnologies[0]?.name
+  const active = technologies.find((t) => t.name === activeName)
+  const shown = (tech: { category: string }) => selectedCategory === "all" || tech.category === selectedCategory
+
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 bg-indigo-100 rounded-full mb-6">
-            <span className="text-sm font-semibold text-indigo-600">Technology Stack</span>
-          </div>
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
-            My <span className="gradient-text">Tech Arsenal</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full mb-8"></div>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Explore the technologies I use to build amazing digital experiences
-          </p>
+    <section id="systems" className="sec">
+      <div className="container">
+        <div className="sec-head">
+          <h2 className="sec-title">Systems</h2>
+          <p className="sec-lead">My stack as one running system: API and workers in the middle, data stores right, infrastructure underneath. Hover a node or a row.</p>
         </div>
 
-        {/* Category Filter */}
-        {/* <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="chip-list tech-filter" role="group" aria-label="Filter by category">
           {categories.map((category) => (
             <button
               key={category.id}
+              type="button"
               onClick={() => setSelectedCategory(category.id)}
-              className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${
-                selectedCategory === category.id
-                  ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg"
-                  : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-              }`}
+              className="chip chip-btn"
+              aria-pressed={selectedCategory === category.id}
             >
               {category.label} ({category.count})
             </button>
           ))}
-        </div> */}
+        </div>
 
-        {/* Technology Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTechnologies.map((tech, index) => (
-            <Card
-              key={tech.name}
-              className="modern-card bg-white border-0 shadow-lg cursor-pointer"
-              onMouseEnter={() => setHoveredTech(tech.name)}
-              onMouseLeave={() => setHoveredTech(null)}
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-gray-900">{tech.name}</h3>
-                  <Badge className={`bg-gradient-to-r ${tech.color} text-white border-0`}>{tech.level}%</Badge>
-                </div>
+        <div className="tech-grid">
+          <figure className="system" aria-label="3D map of the stack as a running system: client, API and workers, data stores and infrastructure">
+            <SystemGraph
+              techs={technologies}
+              active={activeName}
+              shown={technologies.filter(shown).map((t) => t.name)}
+              onHover={setHoveredTech}
+            />
+            <figcaption className="system-cap">Drag to rotate. Packets show calls between services.</figcaption>
+          </figure>
 
-                <p className="text-gray-600 text-sm mb-4">{tech.description}</p>
-
-                {/* Progress Bar */}
-                <div className="relative">
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div
-                      className={`bg-gradient-to-r ${tech.color} h-2 rounded-full transition-all duration-1000 ease-out`}
-                      style={{
-                        width: hoveredTech === tech.name ? `${tech.level}%` : "0%",
-                      }}
-                    ></div>
-                  </div>
-                  <div className="flex justify-between text-xs text-gray-500 mt-1">
-                    <span>Beginner</span>
-                    <span>Expert</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+          <div className="tech-side">
+            {active && (
+              <div className="tech-readout" aria-live="polite">
+                <span className="tech-readout-name">{active.name}</span>
+                <span className="tech-readout-level num">{active.level}%</span>
+                <p className="card-text">{active.description}</p>
+              </div>
+            )}
+            <ul className="bars">
+              {filteredTechnologies.map((tech) => (
+                <li key={tech.name}>
+                  <button
+                    type="button"
+                    className="bar"
+                    aria-pressed={tech.name === activeName}
+                    onMouseEnter={() => setHoveredTech(tech.name)}
+                    onFocus={() => setHoveredTech(tech.name)}
+                    onClick={() => setHoveredTech(tech.name)}
+                  >
+                    <span className="bar-name">{tech.name}</span>
+                    <span className="bar-track">
+                      <span className="bar-fill" style={{ transform: `scaleX(${tech.level / 100})` }} />
+                    </span>
+                    <span className="bar-level num">{tech.level}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

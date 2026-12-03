@@ -1,14 +1,12 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Michroma, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "@/components/ui/toaster"
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-inter",
-})
+const michroma = Michroma({ subsets: ["latin"], weight: "400", variable: "--font-michroma" })
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex" })
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains" })
 
 export const metadata: Metadata = {
   title: "Md Muzzammil Rashid - Software Developer Engineer",
@@ -30,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={`${inter.className} ${inter.variable}`}>
+    <html lang="en" className={`${michroma.variable} ${plex.variable} ${jetbrains.variable}`}>
+      <body>
         {children}
         <Toaster />
       </body>

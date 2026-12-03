@@ -13,14 +13,11 @@ import {
   Globe,
   Briefcase,
 } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 
 export default function Freelancing() {
   const services = [
     {
-      icon: <Globe className="h-8 w-8" />,
+      icon: <Globe aria-hidden="true" />,
       title: "Full-Stack Web Development",
       description: "Complete web applications using MERN stack, Next.js, and modern frameworks",
       features: [
@@ -33,10 +30,9 @@ export default function Freelancing() {
       technologies: ["React", "Next.js", "Node.js", "MongoDB", "Express.js"],
       startingPrice: "$200/₹15000",
       deliveryTime: "2-4 weeks",
-      color: "blue",
     },
     {
-      icon: <Smartphone className="h-8 w-8" />,
+      icon: <Smartphone aria-hidden="true" />,
       title: "Mobile App Development",
       description: "Cross-platform mobile applications with React Native for iOS and Android",
       features: [
@@ -49,10 +45,9 @@ export default function Freelancing() {
       technologies: ["React Native", "Expo", "Firebase", "Redux"],
       startingPrice: "$350/₹30000",
       deliveryTime: "3-6 weeks",
-      color: "purple",
     },
     {
-      icon: <Database className="h-8 w-8" />,
+      icon: <Database aria-hidden="true" />,
       title: "Backend & API Development",
       description: "Scalable backend systems with robust APIs and database architecture",
       features: [
@@ -65,10 +60,9 @@ export default function Freelancing() {
       technologies: ["Node.js", "Express.js", "MongoDB", "Redis", "WebSocket", "Spring", "GoLang"],
       startingPrice: "$100/₹8000",
       deliveryTime: "1-3 weeks",
-      color: "green",
     },
     {
-      icon: <Zap className="h-8 w-8" />,
+      icon: <Zap aria-hidden="true" />,
       title: "AI Integration & Automation",
       description: "AI-powered features and workflow automation to enhance your applications",
       features: [
@@ -81,31 +75,30 @@ export default function Freelancing() {
       technologies: ["OpenAI", "Python", "RabbitMQ", "AI APIs"],
       startingPrice: "$200/₹15000",
       deliveryTime: "2-5 weeks",
-      color: "orange",
     },
   ]
 
   const freelanceStats = [
     {
-      icon: <Briefcase className="h-6 w-6" />,
+      icon: <Briefcase aria-hidden="true" />,
       value: "15+",
       label: "Projects Completed",
       description: "Successfully delivered projects",
     },
     {
-      icon: <Users className="h-6 w-6" />,
+      icon: <Users aria-hidden="true" />,
       value: "12+",
       label: "Happy Clients",
       description: "Satisfied customers worldwide",
     },
     {
-      icon: <Star className="h-6 w-6" />,
+      icon: <Star aria-hidden="true" />,
       value: "4.9/5",
       label: "Client Rating",
       description: "Average project rating",
     },
     {
-      icon: <Clock className="h-6 w-6" />,
+      icon: <Clock aria-hidden="true" />,
       value: "98%",
       label: "On-Time Delivery",
       description: "Projects delivered on schedule",
@@ -139,7 +132,7 @@ export default function Freelancing() {
   const proofOfWorkProjects = {
         fitc: {
       id: "fit-c-platform",
-      title: "FIT-C — Gym Management & Engagement SaaS",
+      title: "FIT-C: Gym Management & Engagement SaaS",
       subtitle: "All-in-One Fitness Ecosystem",
       client: "Fit-C",
       status: "Completed",
@@ -160,8 +153,6 @@ export default function Freelancing() {
         "Fit-C Smart Reports to analyze utilization, cut waste, and discover profits",
       ],
       technologies: ["Next.js", "React Native", "Tailwind CSS", "Node.js", "AI APIs"],
-      gradient: "from-violet-50 to-indigo-50",
-      iconGradient: "from-violet-500 to-indigo-600",
       icon: "FIT-C",
     },
     // courseManagement: {
@@ -187,13 +178,11 @@ export default function Freelancing() {
     //     "Secure authentication and user management",
     //   ],
     //   technologies: ["Next.js", "MERN Stack", "Razorpay", "SEO"],
-    //   gradient: "from-blue-50 to-purple-50",
-    //   iconGradient: "from-blue-500 to-purple-600",
     //   icon: "CMP",
     // },
     CECFeel:{
 id: "cec-feel-fmcg",
-title: "CEC Feel — FMCG Website",
+title: "CEC Feel: FMCG Website",
 subtitle: "Next.js Product & Recipes Platform",
 client: "CEC Feel",
 status: "Completed",
@@ -218,13 +207,11 @@ features: [
 "Sitemap, robots, and dynamic OG for sharing",
 ],
 technologies: ["Next.js", "React", "Tailwind CSS", "Next/Image", "SEO"],
-gradient: "from-emerald-50 to-teal-50",
-iconGradient: "from-emerald-500 to-teal-600",
 icon: "CEC",
 },
 OMAMedia:{
 id: "oma-media-website",
-title: "OMA Media — Digital Marketing Agency",
+title: "OMA Media: Digital Marketing Agency",
 subtitle: "Next.js Marketing Site",
 client: "OMA Media",
 status: "Completed",
@@ -249,8 +236,6 @@ features: [
 "Image optimization and ISR for content updates",
 ],
 technologies: ["Next.js", "React", "Tailwind CSS", "API Routes", "Vercel"],
-gradient: "from-indigo-50 to-cyan-50",
-iconGradient: "from-indigo-500 to-cyan-600",
 icon: "OMA",
 },
     khanAcademyRanchi: {
@@ -280,8 +265,6 @@ features: [
 "Analytics + events for form submissions",
 ],
 technologies: ["HTML", "CSS", "JavaScript", "Schema.org", "On‑page SEO"],
-gradient: "from-amber-50 to-rose-50",
-iconGradient: "from-red-500 to-black",
 icon: "KA"
 },
 
@@ -309,8 +292,6 @@ icon: "KA"
     //     "Real-time inventory tracking and management",
     //   ],
     //   technologies: ["React Native", "MERN Stack", "Socket.IO", "GridFS", "MongoDB"],
-    //   gradient: "from-orange-50 to-red-50",
-    //   iconGradient: "from-orange-500 to-red-600",
     //   icon: "CWA",
     // },
     // aiNotesGenerator: {
@@ -336,8 +317,6 @@ icon: "KA"
     //     "40% increase in user retention",
     //   ],
     //   technologies: ["React", "OpenAI", "ReactPDF", "Node.js", "MongoDB"],
-    //   gradient: "from-purple-50 to-pink-50",
-    //   iconGradient: "from-purple-500 to-pink-600",
     //   icon: "AI",
     // },
     // restaurantPOS: {
@@ -364,30 +343,8 @@ icon: "KA"
     //     "Category and product management",
     //   ],
     //   technologies: ["React", "WebSocket", "MongoDB", "Express.js", "JWT"],
-    //   gradient: "from-green-50 to-teal-50",
-    //   iconGradient: "from-green-500 to-teal-600",
     //   icon: "POS",
     // },
-  }
-
-  const getColorClasses = (color: string) => {
-    const colors = {
-      blue: "from-blue-500 to-blue-600",
-      purple: "from-purple-500 to-purple-600",
-      green: "from-green-500 to-green-600",
-      orange: "from-orange-500 to-orange-600",
-    }
-    return colors[color as keyof typeof colors] || colors.blue
-  }
-
-  const getIconBg = (color: string) => {
-    const colors = {
-      blue: "bg-blue-100 text-blue-600",
-      purple: "bg-purple-100 text-purple-600",
-      green: "bg-green-100 text-green-600",
-      orange: "bg-orange-100 text-orange-600",
-    }
-    return colors[color as keyof typeof colors] || colors.blue
   }
 
   const scrollToContact = () => {
@@ -398,295 +355,158 @@ icon: "KA"
   }
 
   return (
-    <section id="freelancing" className="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Freelancing Services</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full"></div>
-          <p className="text-lg text-gray-600 mt-4 max-w-3xl mx-auto">
+    <section id="freelancing" className="sec">
+      <div className="container">
+        <div className="sec-head">
+          <h2 className="sec-title">Freelancing Services</h2>
+          <p className="sec-lead">
             I offer comprehensive freelancing services to help businesses build scalable, modern applications. From
             concept to deployment, I deliver high-quality solutions tailored to your needs.
           </p>
         </div>
 
-        {/* Stats Section */}
-        <div className="grid md:grid-cols-4 gap-6 mb-16">
+        <dl className="readout readout-4">
           {freelanceStats.map((stat, index) => (
-            <Card
-              key={index}
-              className="bg-white shadow-lg hover:shadow-xl transition-all duration-300 border-0 text-center"
-            >
-              <CardContent className="p-6">
-                <div
-                  className={`w-12 h-12 mx-auto mb-4 rounded-lg flex items-center justify-center bg-blue-100 text-blue-600`}
-                >
-                  {stat.icon}
+            <div key={index} className="readout-cell">
+              <dt>{stat.label}</dt>
+              <dd className="num">{stat.value}</dd>
+              <dd className="readout-note">{stat.description}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="service-grid">
+          {services.map((service, index) => (
+            <article key={index} className="panel service">
+              <div className="service-head">
+                <span className="service-icon" aria-hidden="true">{service.icon}</span>
+                <div>
+                  <h3 className="card-title">{service.title}</h3>
+                  <p className="card-text">{service.description}</p>
                 </div>
-                <div className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</div>
-                <div className="text-lg font-semibold text-gray-900 mb-1">{stat.label}</div>
-                <div className="text-sm text-gray-600">{stat.description}</div>
-              </CardContent>
-            </Card>
+              </div>
+              <h4 className="mini-head">What’s included</h4>
+              <ul className="tick-list">
+                {service.features.map((feature, featureIndex) => (
+                  <li key={featureIndex}>
+                    <CheckCircle aria-hidden="true" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <ul className="chip-list">
+                {service.technologies.map((tech, techIndex) => (
+                  <li key={techIndex} className="chip">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+              <div className="service-foot">
+                <span className="service-time">
+                  <Clock aria-hidden="true" />
+                  {service.deliveryTime}
+                </span>
+                <button type="button" onClick={scrollToContact} className="btn btn-ghost btn-sm">
+                  Contact
+                </button>
+              </div>
+            </article>
           ))}
         </div>
 
-        {/* Services Section */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-16">
-          {services.map((service, index) => (
-            <Card key={index} className="bg-white shadow-lg hover:shadow-xl transition-all duration-300 border-0 group">
-              <CardHeader className="pb-4">
-                <div className="flex items-start justify-between mb-4 gap-6">
-                  <div
-                    className={`w-16 h-16 flex-shrink-0 rounded-xl flex items-center justify-center ${getIconBg(service.color)} group-hover:scale-110 transition-transform duration-300`}
-                  >
-                    {service.icon}
-                  </div>
-                  {/* <div className="text-right">
-                    <div className="text-2xl font-bold text-gray-900">{service.startingPrice}</div>
-                    <div className="text-sm text-gray-600">Starting from</div>
-                  </div> */}
-                  <div>
-                    <CardTitle className="text-xl text-gray-900 ">{service.title}</CardTitle>
-                    <p className="text-gray-600 text-sm leading-relaxed">{service.description}</p>
-                  </div>
-                </div>
-              </CardHeader>
+        <div className="sec-head case-head">
+          <h3 className="sec-title">Proof of Work</h3>
+          <p className="sec-lead">Real projects, real results. Here are detailed case studies of my recent freelance work.</p>
+        </div>
 
-              <CardContent className="space-y-6">
-                <div className="space-y-3">
-                  <h4 className="font-semibold text-gray-900">What's Included:</h4>
-                  {service.features.map((feature, featureIndex) => (
-                    <div key={featureIndex} className="flex items-center space-x-3">
-                      <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
-                      <span className="text-gray-700">{feature}</span>
+        <div className="case-list">
+          {Object.values(proofOfWorkProjects).map((project) => (
+            <article key={project.id} className="case">
+              <div className="case-id">
+                <span className="case-mark">{project.icon}</span>
+                <h4 className="card-title">{project.title}</h4>
+                <p className="card-text">{project.subtitle}</p>
+                <ul className="chip-list">
+                  {project.badges.map((badge, badgeIndex) => (
+                    <li key={badgeIndex} className={badgeIndex === 0 ? "chip chip-accent" : "chip"}>
+                      {badge}
+                    </li>
+                  ))}
+                </ul>
+                {project.liveUrl && (
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => window.open(project.liveUrl, "_blank")}>
+                    <Globe aria-hidden="true" />
+                    Live
+                  </button>
+                )}
+              </div>
+              <div className="case-body">
+                <p className="card-text">
+                  <span className="case-client">Client: {project.client}.</span> {project.description}
+                </p>
+                <dl className="case-metrics">
+                  {project.metrics.map((metric, metricIndex) => (
+                    <div key={metricIndex}>
+                      <dt>{metric.label}</dt>
+                      <dd className="num">{metric.value}</dd>
                     </div>
                   ))}
-                </div>
-
-                <div className="space-y-3">
-                  <h4 className="font-semibold text-gray-900">Technologies Used:</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {service.technologies.map((tech, techIndex) => (
-                      <Badge key={techIndex} variant="secondary" className="bg-gray-100 text-gray-700">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                  <div className="flex items-center text-gray-600">
-                    <Clock className="h-4 w-4 mr-2" />
-                    <span>{service.deliveryTime}</span>
-                  </div>
-                  <Button
-                    onClick={scrollToContact}
-                    className={`bg-gradient-to-r ${getColorClasses(service.color)} hover:shadow-lg transition-all duration-300`}
-                  >
-                    Contact
-                    <ArrowRight className="h-4 w-4 ml-2" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+                </dl>
+                <h5 className="mini-head">Key features delivered</h5>
+                <ul className="tick-list tick-list-s">
+                  {project.features.map((feature, featureIndex) => (
+                    <li key={featureIndex}>
+                      <CheckCircle aria-hidden="true" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <ul className="chip-list">
+                  {project.technologies.map((tech) => (
+                    <li key={tech} className="chip">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
 
-        {/* Testimonials Section */}
-        {/* <div className="mb-16">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">Client Testimonials</h3>
-            <p className="text-gray-600 max-w-2xl mx-auto">Here's what my clients say about working with me</p>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-white shadow-lg hover:shadow-xl transition-all duration-300 border-0">
-                <CardContent className="p-6">
-                  <div className="flex items-center mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-gray-700 mb-4 leading-relaxed">"{testimonial.text}"</p>
-                  <div className="border-t border-gray-100 pt-4">
-                    <div className="font-semibold text-gray-900">{testimonial.name}</div>
-                    <div className="text-sm text-gray-600">{testimonial.company}</div>
-                    <div className="text-xs text-blue-600 mt-1">{testimonial.project}</div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div> */}
-
-        {/* Proof of Work Section */}
-        <div className="mb-16">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">Proof of Work</h3>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Real projects, real results. Here are detailed case studies of my recent freelance work.
+        <div className="terms">
+          <div className="terms-copy">
+            <h3 className="card-title">Verified Results & Client Satisfaction</h3>
+            <p className="card-text">
+              All projects include detailed documentation, source code delivery, deployment assistance, and 30-day
+              post-launch support.
             </p>
           </div>
-
-          <div className="space-y-12">
-            {Object.values(proofOfWorkProjects).map((project, index) => (
-              <Card key={project.id} className="bg-white shadow-xl border-0 overflow-hidden">
-                <div className={`grid lg:grid-cols-2 gap-0 ${index % 2 === 1 ? "lg:grid-flow-col-dense" : ""}`}>
-                  <div
-                    className={`bg-gradient-to-br ${project.gradient} p-8 flex items-center justify-center ${index % 2 === 1 ? "lg:col-start-2" : ""}`}
-                  >
-                    <div className="text-center">
-                      <div
-                        className={`w-24 h-24 bg-gradient-to-br ${project.iconGradient} rounded-2xl flex items-center justify-center text-white text-2xl font-bold mb-4 mx-auto`}
-                      >
-                        {project.icon}
-                      </div>
-                      <h4 className="text-xl font-bold text-gray-900 mb-2">{project.title}</h4>
-                      <p className="text-gray-600">{project.subtitle}</p>
-                      <div className="flex justify-center space-x-4 mt-4">
-                        {project.badges.map((badge, badgeIndex) => (
-                          <Badge
-                            key={badgeIndex}
-                            className={badgeIndex === 0 ? "bg-green-100 text-green-700" : ""}
-                            variant={badgeIndex === 0 ? "default" : "outline"}
-                          >
-                            {badge}
-                          </Badge>
-                        ))}
-                      </div>
-                      {/* Project Links */}
-                      <div className="flex justify-center space-x-2 mt-4">
-                        {project.liveUrl && (
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="bg-white/80 hover:bg-white"
-                            onClick={() => window.open(project.liveUrl, "_blank")}
-                          >
-                            <Globe className="h-4 w-4 mr-1" />
-                            Live
-                          </Button>
-                        )}
-                        {/* {project.githubUrl && (
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="bg-white/80 hover:bg-white"
-                            onClick={() => window.open(project.githubUrl, "_blank")}
-                          >
-                            <ArrowRight className="h-4 w-4 mr-1" />
-                            Code
-                          </Button>
-                        )} */}
-                      </div>
-                    </div>
-                  </div>
-                  <CardContent className={`p-8 ${index % 2 === 1 ? "lg:col-start-1" : ""}`}>
-                    <div className="space-y-6">
-                      <div>
-                        <h5 className="font-semibold text-gray-900 mb-2">Client: {project.client}</h5>
-                        <p className="text-gray-600 leading-relaxed">{project.description}</p>
-                      </div>
-
-                      <div
-                        className={`grid ${project.metrics.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"} gap-4`}
-                      >
-                        {project.metrics.map((metric, metricIndex) => (
-                          <div key={metricIndex} className="bg-gray-50 p-4 rounded-lg text-center">
-                            <div className="text-2xl font-bold text-blue-600">{metric.value}</div>
-                            <div className="text-sm text-gray-600">{metric.label}</div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div>
-                        <h6 className="font-semibold text-gray-900 mb-2">Key Features Delivered:</h6>
-                        <ul className="space-y-1 text-sm text-gray-700">
-                          {project.features.map((feature, featureIndex) => (
-                            <li key={featureIndex}>• {feature}</li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech) => (
-                          <Badge key={tech} variant="secondary" className="text-xs">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  </CardContent>
-                </div>
-              </Card>
+          <dl className="readout readout-4">
+            {[
+              ["100%", "Code Ownership", "Full source code delivery"],
+              ["30 Days", "Free Support", "Post-launch assistance"],
+              ["24/7", "Communication", "Regular updates"],
+              ["NDA", "Confidentiality", "Project security"],
+            ].map(([value, label, note]) => (
+              <div key={label} className="readout-cell">
+                <dt>{label}</dt>
+                <dd className="num">{value}</dd>
+                <dd className="readout-note">{note}</dd>
+              </div>
             ))}
-          </div>
-
-          {/* Additional Proof Section */}
-          <Card className="bg-gradient-to-r from-gray-900 to-gray-800 text-white mt-12">
-            <CardContent className="p-8">
-              <div className="text-center mb-8">
-                <h4 className="text-2xl font-bold mb-4">Verified Results & Client Satisfaction</h4>
-                <p className="text-gray-300 max-w-3xl mx-auto">
-                  All projects include detailed documentation, source code delivery, deployment assistance, and 30-day
-                  post-launch support.
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-4 gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-400 mb-2">100%</div>
-                  <div className="text-sm text-gray-300">Code Ownership</div>
-                  <div className="text-xs text-gray-400">Full source code delivery</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-green-400 mb-2">30 Days</div>
-                  <div className="text-sm text-gray-300">Free Support</div>
-                  <div className="text-xs text-gray-400">Post-launch assistance</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-purple-400 mb-2">24/7</div>
-                  <div className="text-sm text-gray-300">Communication</div>
-                  <div className="text-xs text-gray-400">Regular updates</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-orange-400 mb-2">NDA</div>
-                  <div className="text-sm text-gray-300">Confidentiality</div>
-                  <div className="text-xs text-gray-400">Project security</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          </dl>
         </div>
 
-        {/* CTA Section */}
-        <Card className="bg-gradient-to-br from-blue-600 to-purple-600 border-0 text-white">
-          <CardContent className="p-12 text-center">
-            <h3 className="text-3xl font-bold mb-4">Ready to Start Your Project?</h3>
-            <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-              Let's discuss your requirements and bring your ideas to life with cutting-edge technology and proven
-              expertise.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                onClick={scrollToContact}
-                size="lg"
-                className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
-              >
-                <DollarSign className="h-5 w-5 mr-2" />
-                Get Free Quote
-              </Button>
-              {/* <Button
-                variant="outline"
-                size="lg"
-                className="border-white text-white hover:bg-white hover:text-blue-600 px-8 py-3 rounded-full transition-all duration-300 bg-transparent"
-              >
-                View Portfolio
-              </Button> */}
-            </div>
-          </CardContent>
-        </Card>
+        <div className="cta panel">
+          <div>
+            <h3 className="sec-title sec-title-s">Ready to Start Your Project?</h3>
+            <p className="sec-lead">Let’s discuss your requirements and bring your ideas to life with proven expertise.</p>
+          </div>
+          <button type="button" onClick={scrollToContact} className="btn btn-primary">
+            <DollarSign aria-hidden="true" />
+            Get Free Quote
+          </button>
+        </div>
       </div>
     </section>
   )

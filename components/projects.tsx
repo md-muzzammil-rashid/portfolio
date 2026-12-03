@@ -1,11 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { ExternalLink, Github, Eye, ChevronLeft, ChevronRight, X } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { ExternalLink, Github, Eye, ChevronLeft, ChevronRight, ChevronDown, X } from "lucide-react"
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import Image from "next/image"
 
 export function Projects() {
@@ -31,7 +28,6 @@ export function Projects() {
       technologies: ["MERN Stack", "React Native", "Socket.IO", "MongoDB", "GridFS"],
       metrics: { users: "50+", sites: "10+", efficiency: "70%" },
       date: "May 2025",
-      gradient: "from-purple-500 to-blue-500",
       screenshots: [
         "/projects/C0.png",
         "/projects/C1.png",
@@ -63,7 +59,6 @@ export function Projects() {
       technologies: ["React", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "OpenAI"],
       metrics: { users: "200+", efficiency: "90%", retention: "40%" },
       date: "May 2025",
-      gradient: "from-blue-500 to-cyan-500",
       screenshots: [
         "/projects/CB1.jpg",
         "/projects/CB2.jpg",
@@ -91,7 +86,6 @@ export function Projects() {
       technologies: ["React Native", "Node.js", "Express.js", "MongoDB", "Puppeteer", "WebSocket"],
       metrics: { users: "500+", sites: "10+", engagement: "40%" },
       date: "Feb 2025",
-      gradient: "from-cyan-500 to-teal-500",
       screenshots: [
         "/projects/WB1.png",
         "/projects/WB2.png",
@@ -122,7 +116,6 @@ export function Projects() {
       technologies: ["React", "Tailwind CSS", "MongoDB", "Node.js", "Express.js", "ReactPDF"],
       metrics: { users: "300+", templates: "5+", speed: "60%" },
       date: "Nov 2024",
-      gradient: "from-teal-500 to-green-500",
       screenshots: [
         "/projects/ResumeBuilder1.png",
         "/projects/ResumeBuilder2.png",
@@ -148,7 +141,6 @@ export function Projects() {
       technologies: ["React", "WebSocket", "Tailwind CSS", "MongoDB", "Node.js", "Express.js"],
       metrics: { efficiency: "45%", processing: "35%", decisions: "25%" },
       date: "Jul 2024",
-      gradient: "from-green-500 to-emerald-500",
       screenshots: [
         "/projects/RMS1.png",
         "/projects/RMS2.png",
@@ -178,7 +170,6 @@ export function Projects() {
       technologies: ["React", "Node.js", "Express.js", "MongoDB", "Chart.js", "JWT Authentication"],
       metrics: { categories: "15+", insights: "Real-time", security: "100%" },
       date: "Jan 2025",
-      gradient: "from-emerald-500 to-teal-500",
       screenshots: [
         "/projects/ET1.png",
         "/projects/ET2.png",
@@ -219,199 +210,130 @@ export function Projects() {
   }
 
   return (
-    <section id="projects" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center px-4 py-2 bg-green-100 rounded-full mb-6">
-            <span className="text-sm font-semibold text-green-600">Portfolio</span>
-          </div>
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
-            Featured <span className="gradient-text">Projects</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-purple-500 to-blue-500 mx-auto rounded-full mb-8"></div>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Showcasing innovative solutions that blend cutting-edge technology with exceptional user experience
-          </p>
-
-          {/* Interactive Project Filter */}
-          {/* <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {["All", "Web App", "Mobile", "AI/ML", "SaaS"].map((filter) => (
-              <button
-                key={filter}
-                className="px-6 py-3 rounded-full font-medium transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-purple-100 hover:text-purple-600"
-              >
-                {filter}
-              </button>
-            ))}
-          </div> */}
+    <section id="projects" className="sec">
+      <div className="container">
+        <div className="sec-head">
+          <h2 className="sec-title">Shipped Builds</h2>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="project-grid">
           {projects.map((project, index) => (
-            <Card key={index} className="modern-card bg-white border-0 shadow-lg overflow-hidden group">
-              <div className={`h-1 bg-gradient-to-r ${project.gradient}`}></div>
-              <CardHeader className="pb-4">
-                <div className="flex justify-between items-start mb-4">
-                  <CardTitle className="text-xl text-gray-900 group-hover:text-purple-600 transition-colors">
-                    {project.title}
-                  </CardTitle>
-                  <Badge className={`bg-gradient-to-r ${project.gradient} text-white border-0 px-3 py-1 rounded-full`}>
-                    {project.date}
-                  </Badge>
+            <article key={index} className="panel project">
+              <div className="project-body">
+                <div className="project-top">
+                  <h3 className="card-title">{project.title}</h3>
+                  <span className="chip mono">{project.date}</span>
                 </div>
-                <p className="text-gray-600 leading-relaxed">{project.description}</p>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <ul className="space-y-3">
-                  {project.achievements.map((achievement, achIndex) => (
-                    <li key={achIndex} className="flex items-start gap-3">
-                      <div
-                        className={`w-1.5 h-1.5 bg-gradient-to-r ${project.gradient} rounded-full mt-2 flex-shrink-0`}
-                      ></div>
-                      <span className="text-gray-700 text-sm leading-relaxed">{achievement}</span>
+                <p className="card-text">{project.description}</p>
+
+                <dl className="case-metrics">
+                  {Object.entries(project.metrics).map(([key, value], metricIndex) => (
+                    <div key={metricIndex}>
+                      <dt>{key.charAt(0).toUpperCase() + key.slice(1)}</dt>
+                      <dd className="num">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <details className="project-notes">
+                  <summary>
+                    Achievements
+                    <ChevronDown aria-hidden="true" />
+                  </summary>
+                  <ul className="log-list">
+                    {project.achievements.map((achievement, achIndex) => (
+                      <li key={achIndex}>{achievement}</li>
+                    ))}
+                  </ul>
+                </details>
+
+                <ul className="chip-list">
+                  {project.technologies.map((tech, techIndex) => (
+                    <li key={techIndex} className="chip">
+                      {tech}
                     </li>
                   ))}
                 </ul>
 
-                <div className="grid grid-cols-3 gap-4 p-6 bg-gray-50 rounded-2xl">
-                  {Object.entries(project.metrics).map(([key, value], metricIndex) => (
-                    <div key={metricIndex} className="text-center">
-                      <div className="text-2xl font-bold text-gray-900 mb-1">{value}</div>
-                      <div className="text-xs font-medium text-gray-500 capitalize">{key}</div>
-                    </div>
-                  ))}
+                <div className="project-actions">
+                  {project.github && (
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => window.open(project.github, "_blank")}>
+                      <Github aria-hidden="true" />
+                      Code
+                    </button>
+                  )}
+                  {project.screenshots?.length > 0 && (
+                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => openPreview(index)}>
+                      <Eye aria-hidden="true" />
+                      View screens ({project.screenshots.length})
+                    </button>
+                  )}
+                  {project.live && (
+                    <button type="button" className="btn btn-primary btn-sm" onClick={() => window.open(project.live, "_blank")}>
+                      <ExternalLink aria-hidden="true" />
+                      Live Demo
+                    </button>
+                  )}
                 </div>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIndex) => (
-                    <Badge
-                      key={techIndex}
-                      className="bg-gray-100 text-gray-700 hover:bg-gray-200 border-0 px-3 py-1 rounded-full font-medium"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-
-                <div className="flex gap-3">
-                  {project.github && <Button
-                    size="sm"
-                    variant="outline"
-                    className="border-2 border-gray-200 text-gray-700 hover:border-purple-300 hover:text-purple-600 hover:bg-purple-50 rounded-xl font-semibold flex-1 bg-transparent"
-                    onClick={()=>window.open(project.github, "_blank")}
-                  >
-                    <Github className="mr-2 h-4 w-4" />
-                     <span className="hidden md:block">Code</span>
-                  </Button>}
-                  {project.screenshots?.length > 0 && <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => openPreview(index)}
-                    className="border-2 border-blue-200 text-blue-700 hover:border-blue-400 hover:text-blue-800 hover:bg-blue-50 rounded-xl font-semibold flex-1 bg-transparent"
-                  >
-                    <Eye className="mr-2 h-4 w-4" />
-                                         <span className="hidden md:block">Preview</span>
-
-                  </Button>}
-                  {project.live && <Button size="sm" className="modern-btn flex-1" 
-                    onClick={()=>window.open(project.live, "_blank")}
->
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                     <span className="hidden md:block">Live Demo</span>
-                  </Button>}
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+            </article>
           ))}
         </div>
 
         {/* Preview Dialog */}
+        <Dialog open={selectedProject != null} onOpenChange={closePreview}>
+          <DialogContent className="viewer w-[94vw] h-[90vh] max-w-none p-0 gap-0 flex flex-col rounded-none border-0">
+            <DialogTitle className="visually-hidden">
+              {selectedProject != null ? projects[selectedProject].title : "Project preview"}
+            </DialogTitle>
+            <div className="viewer-bar">
+              <span className="viewer-title">
+                {selectedProject != null && projects[selectedProject].title}
+                <span className="mono">
+                  {" "}
+                  {currentImageIndex + 1}/{selectedProject != null ? projects[selectedProject].screenshots.length : 0}
+                </span>
+              </span>
+              <button type="button" className="icon-btn" onClick={closePreview} aria-label="Close preview">
+                <X aria-hidden="true" />
+              </button>
+            </div>
 
-              <Dialog open={selectedProject != null} onOpenChange={closePreview}>
-<DialogContent
-  className="w-[90vw] h-[90vh] max-w-none p-0 bg-black/80 backdrop-blur-md border-0 flex flex-col"
-  style={{
-    top: "50%",
-    left: "50%",
-    transform: "translate(-50%, -50%)"
-  }}
->
-  {/* Overlay */}
-  <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-black/20 backdrop-blur-sm" />
+            <div className="viewer-stage">
+              <button type="button" className="icon-btn viewer-prev" onClick={prevImage} aria-label="Previous screenshot">
+                <ChevronLeft aria-hidden="true" />
+              </button>
+              {selectedProject != null && (
+                <Image
+                  src={projects[selectedProject].screenshots[currentImageIndex] || "/placeholder.svg"}
+                  alt={projects[selectedProject].title || "/placeholder.svg"}
+                  fill
+                  className="viewer-img"
+                  sizes="90vw"
+                />
+              )}
+              <button type="button" className="icon-btn viewer-next" onClick={nextImage} aria-label="Next screenshot">
+                <ChevronRight aria-hidden="true" />
+              </button>
+            </div>
 
-  {/* Close button */}
-  <Button
-    variant="ghost"
-    size="icon"
-    className="absolute top-4 right-4 z-50 text-white hover:bg-white/20 rounded-full"
-    onClick={closePreview}
-  >
-    <X className="h-6 w-6" />
-  </Button>
-
-  {/* Navigation arrows */}
-  <Button
-    variant="ghost"
-    size="icon"
-    className="absolute left-4 top-1/2 -translate-y-1/2 z-50 text-white hover:bg-white/20 rounded-full"
-    onClick={prevImage}
-  >
-    <ChevronLeft className="h-8 w-8" />
-  </Button>
-
-  <Button
-    variant="ghost"
-    size="icon"
-    className="absolute right-4 top-1/2 -translate-y-1/2 z-50 text-white hover:bg-white/20 rounded-full"
-    onClick={nextImage}
-  >
-    <ChevronRight className="h-8 w-8" />
-  </Button>
-
-  {/* Image area */}
-<div className="flex-1 flex items-center justify-center p-8 pb-[7rem] overflow-hidden relative">
-  {selectedProject != null && (
-    <Image
-      src={projects[selectedProject].screenshots[currentImageIndex] || "/placeholder.svg"}
-      alt={projects[selectedProject].title || "/placeholder.svg"}
-      fill
-      className="object-contain"
-      sizes="(max-width: 90vw) 100vw, 90vw"
-    />
-  )}
-</div>
-
-  {/* Thumbnails */}
-  <div className="h-28 bg-black/40 backdrop-blur-md p-4 flex-shrink-0">
-    <div className="flex justify-center gap-2 overflow-x-auto max-w-full">
-      {selectedProject != null && projects[selectedProject].screenshots.map((image, index) => (
-        <div
-          key={image+index}
-          className={`flex-shrink-0 w-16 h-16 cursor-pointer rounded-md overflow-hidden border-2 transition-all duration-200 ${
-            currentImageIndex === index
-              ? "border-white shadow-lg scale-110"
-              : "border-transparent hover:border-white/50"
-          }`}
-          onClick={() => goToImage(index)}
-        >
-          <Image
-            src={image || "/placeholder.svg"}
-            alt={image}
-            width={64}
-            height={64}
-            className="w-full h-full object-cover"
-          />
-        </div>
-      ))}
-    </div>
-  </div>
-</DialogContent>
-
-      </Dialog>
-
-
-
-
+            <div className="viewer-thumbs">
+              {selectedProject != null &&
+                projects[selectedProject].screenshots.map((image, index) => (
+                  <button
+                    type="button"
+                    key={image + index}
+                    className="viewer-thumb"
+                    aria-current={currentImageIndex === index ? "true" : undefined}
+                    aria-label={`Screenshot ${index + 1}`}
+                    onClick={() => goToImage(index)}
+                  >
+                    <Image src={image || "/placeholder.svg"} alt="" width={64} height={64} />
+                  </button>
+                ))}
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </section>
   )

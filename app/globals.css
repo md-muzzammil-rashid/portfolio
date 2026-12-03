@@ -1,30 +1,41 @@
+/* Hallmark · shape: flight console, a query terminal over a readout log · genre: atmospheric · theme: custom · redesign: full · job: hire · idea: "the page is a ship's flight computer you query about one engineer, answering in readouts" · vibe: "quiet flight deck, gold telemetry, precise"
+ * paper: oklch(15% 0.012 250) · accent: oklch(80% 0.14 78) · display: Michroma · body: IBM Plex Sans · hero: name and one line left, a live command console right · nav: thin console bar, logo and section links · footer: closing readout line · imagery: the owner's portrait; project screenshots behind a viewer button · signature: a working command console in the hero, plus a 3D service topology in Systems (help, whoami, cat profile.json, ls projects, cv, contact)
+ * axes: dark/display-heavy/chromatic-amber · posture: Restrained, accent is the logo's gold and stays on signals · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E3 S3 R2 V3 · weakest: R, rhythm repeated panels; varied with log, chart, gallery and form compositions */
+/* waive 44c: the hero is a two-column first screen; the live console fills the right half to 760px, the reading counts only the copy column */
+/* waive 39b: button.bar rows are dense 36px readout rows in Systems; each spans the full list width, so the hit area is the row */
+/* waive 59: every section carries the same 120px padding; the 62px reading measures collapsed <details> content in the mission log */
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@import "./console.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 262.1 83.3% 57.8%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 262.1 83.3% 57.8%;
-    --radius: 1rem;
-    --font-inter: "Inter";
+    /* shadcn tokens, dark flight-deck values so Dialog and Toast match */
+    --background: 220 16% 8%;
+    --foreground: 220 15% 93%;
+    --card: 220 15% 11%;
+    --card-foreground: 220 15% 93%;
+    --popover: 220 15% 11%;
+    --popover-foreground: 220 15% 93%;
+    --primary: 40 85% 60%;
+    --primary-foreground: 40 40% 10%;
+    --secondary: 220 12% 16%;
+    --secondary-foreground: 220 15% 93%;
+    --muted: 220 12% 16%;
+    --muted-foreground: 220 10% 66%;
+    --accent: 220 12% 18%;
+    --accent-foreground: 220 15% 93%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 220 15% 96%;
+    --border: 220 12% 22%;
+    --input: 220 12% 22%;
+    --ring: 45 90% 65%;
+    --radius: 2px;
   }
 }
 
@@ -33,111 +44,12 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans;
-    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
   }
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-/* Modern scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-gray-50;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-400;
-}
-
-/* Glass morphism effect */
-.glass {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Modern gradient backgrounds */
-.gradient-bg {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Modern card hover effects */
-.modern-card {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.modern-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-  border-color: rgba(102, 126, 234, 0.2);
-}
-
-/* Smooth animations */
-* {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Modern button styles */
-.modern-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border: none;
-  border-radius: 12px;
-  color: white;
-  font-weight: 600;
-  padding: 12px 24px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-}
-
-.modern-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
-}
-
-/* Floating animation */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-.float {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Pulse animation for decorative elements */
-@keyframes pulse-slow {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-.pulse-slow {
-  animation: pulse-slow 4s ease-in-out infinite;
 }

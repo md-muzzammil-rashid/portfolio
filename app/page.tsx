@@ -1,6 +1,5 @@
 import { Navigation } from "@/components/navigation"
 import { Hero } from "@/components/hero"
-import { Terminal } from "@/components/terminal"
 import { About } from "@/components/about"
 import { Skills } from "@/components/skills"
 import { Experience } from "@/components/experience"
@@ -15,18 +14,17 @@ import Freelancing from "@/components/freelance"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main>
       <Navigation />
       <Hero />
-      <Terminal />
       <About />
       <Experience />
+      <TechStack />
+      <Skills />
       <Freelancing/>
       <Projects />
-      <Skills />
       <Education />
       <InteractiveStats />
-      <TechStack />
       <Testimonials />
       {/* <BlogSection /> */}
       <Contact />
